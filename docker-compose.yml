@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  api:
+    build: .
+    container_name: books_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./Part2:/app/Part2
+      - ./Part3_API:/app/Part3_API
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: always
+
+  # The prompt mentions "Mermaid diagram of a standard API system with Redis"
+  # I'll include Redis in the docker-compose to match a standard API system architecture.
+  redis:
+    image: redis:alpine
+    container_name: books_redis
+    ports:
+      - "6379:6379"
+    restart: always
